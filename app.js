@@ -8,7 +8,7 @@ function pos(){return s.m?s.index:s.pos[s.t]||0}
 function current(){return list()[pos()]}
 function wrong(i){return s.ans[i]&&!s.ans[i].ok}
 function pick(m){return ids.filter(i=>m===1?wrong(i):s.fav[i])}
-function mode(m){s.m=m;s.list=pick(m);s.index=0;go(0,false)}
+function mode(m){if(typeof exitPaper==="function")exitPaper();s.m=m;s.list=pick(m);s.index=0;go(0,false)}
 function switchType(t){s.t=t;s.m=0;go(0,false)}
 function go(j,move=true){if(move){if(s.m)s.index=j;else s.pos[s.t]=j}done=false;reveal=false;render();window.scrollTo(0,0)}
 function shuffle(){let a=list().slice();if(s.order[s.t])delete s.order[s.t];else{for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}s.order[s.t]=a}go(0)}
@@ -19,6 +19,7 @@ function next(){if(pos()<list().length-1)go(pos()+1);else{done=true;render();win
 function render(){
 let a=list(),i=current(),x=all[i],j=pos(),n=a.length,r=s.ans[i],answered=a.filter(id=>s.ans[id]),count=answered.length,errors=answered.filter(wrong).length,seen=reveal||(!s.m&&!!r),first=a.findIndex(id=>!s.ans[id])
 $('nav').innerHTML=['题库练习','错题本 '+pick(1).length,'我的收藏 '+pick(2).length].map((v,k)=>'<button class="'+(s.m===k?'active':'')+'" onclick="mode('+k+')">'+v+'</button>').join('')
+$('nav').innerHTML+='<button onclick="openPaper()">交卷模式</button>'
 $('tabs').innerHTML=names.map((v,t)=>'<button class="'+(!s.m&&s.t===t?'active':'')+'" onclick="switchType('+t+')">'+v+'</button>').join('')
 $('stats').innerHTML='<h2>'+(s.m?'本组记录':'练习进度')+'</h2><b>'+count+'</b> / '+n+' 题<div class="bar"><div style="width:'+(100*count/(n||1))+'%"></div></div>'
 $('map').innerHTML='<div class="row"><h2>答题卡</h2>'+(!s.m?'<button onclick="shuffle()">'+(s.order[s.t]?'恢复顺序':'随机练习')+'</button>':'<button onclick="mode('+s.m+')">刷新列表</button>')+'</div><div class="grid">'+a.map((id,k)=>'<button class="'+(s.ans[id]?wrong(id)?'bad':'good':'')+(k===j?' now':'')+'" onclick="go('+k+')" aria-label="第'+(k+1)+'题'+(!s.ans[id]?'未答':wrong(id)?'答错':'答对')+'">'+(k+1)+'</button>').join('')+'</div><div class="legend"><b style="color:#087456">答对 '+(count-errors)+'</b><b style="color:#be422f">答错 '+errors+'</b>未答 '+(n-count)+'</div>'+(!s.m?'<button class="muted" style="width:100%;margin-top:10px" onclick="dlg.showModal()">重练本题型</button>':'')
@@ -41,4 +42,5 @@ try{localStorage.netstudy1=JSON.stringify(s)}catch{$('foot').textContent='浏览
 }
 function retry(){delete s.ans[current()];go(pos())}
 render()
+
 
