@@ -1,0 +1,504 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaEE · 同学模拟卷</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f4f6fc;color:#192443;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:12px;min-height:46px;padding:0 14px;touch-action:manipulation}button:disabled{cursor:default}button:active:not(:disabled){transform:scale(.98)}button:focus-visible{outline:3px solid #9ca8ff}svg{vertical-align:middle}header{background:white;border-bottom:1px solid #e7eaf4}header>div,main{max-width:1180px;margin:auto;padding:0 28px}header>div,.row,nav,.opt,.actions,.tabs{display:flex;align-items:center;gap:10px}header>div{height:80px;justify-content:space-between}header b{font-size:21px;letter-spacing:1px}nav button,.tabs button{color:#5a6581;font-weight:550}button.active,.badge{color:#464fda;background:#eceeff}.tabs{margin:28px 0 20px;gap:5px;flex-wrap:wrap}.tabs .active,.primary{background:#5159e8;color:white}.tabs button{padding:0 18px}main{padding-bottom:60px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:24px;align-items:start}section,aside{border:1px solid #e4e8f4;background:white;border-radius:24px;box-shadow:0 6px 24px #374b9610;overflow:hidden}section{padding:32px 36px}.row,.actions{justify-content:space-between}.badge{padding:5px 12px;border-radius:9px;font-size:15px;font-weight:bold}small,.muted{color:#626f8c;font-size:14px}h1{font-size:clamp(21px,2vw,26px);margin:24px 0;line-height:1.55}h2{font-size:18px;margin:0}h3{font-size:16px}strong{color:#cc4b30}.opt{border:1.5px solid #dfe4f1;display:flex;text-align:left;width:100%;margin:13px 0;min-height:76px;font-size:17px;gap:16px;padding:13px 18px;border-radius:15px;background:#fcfdff;opacity:1;-webkit-text-fill-color:currentColor}.opt b{border-radius:11px;background:#edf0fa;color:#47577a;min-width:38px;line-height:38px;text-align:center}.opt i{margin-left:auto;font-style:normal}.good{background:#e6f8f0!important;color:#087456!important;border-color:#75cbb2}.bad{background:#fff0ed!important;color:#be422f!important;border-color:#f5a89f}.opt.good b,.opt.bad b{background:white;color:inherit}.actions{border-top:1px solid #edf0f7;padding-top:24px;margin-top:30px}.actions button,.outline{border:1px solid #dee3f1;font-weight:550}.actions button{min-width:108px;min-height:50px}.actions button:disabled{opacity:.45}.primary{padding:0 26px;font-weight:600}.fav{color:#c77a04;background:#fff6dc}.hero{position:relative;background:linear-gradient(115deg,#eceeff,#dce2ff);padding:22px 24px 25px}.hero>svg{position:absolute;right:5px;top:3px;width:42%}.hero b{font-size:34px}.bar{height:7px;background:#cbd2fa;border-radius:8px;margin-top:13px;overflow:hidden}.bar div{background:#555cea;height:100%}.map{padding:20px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0}.grid button{min-height:44px;background:#f3f5fb;padding:0;color:#536181;font-weight:550;border-radius:10px}.grid button.now{box-shadow:inset 0 0 0 2px #5159e8;color:#4751db;background:#ebeeff}.legend{display:flex;justify-content:space-between;font-size:14px;color:#5e6981}.info{padding:17px;background:#f1f3ff;border-radius:14px;white-space:pre-line;overflow-wrap:anywhere;margin:16px 0}.note{margin:8px 4px 20px;color:#485979}.foot{font-size:14px;color:#626f8c;text-align:center;margin-top:20px}img{max-width:100%}.center{text-align:center;padding:45px 0}dialog{border:none;border-radius:20px;color:inherit;width:min(90vw,410px)}dialog::backdrop{background:#14204b66}
+@media(hover:hover){button:hover:not(:disabled){box-shadow:0 0 0 2px #929aff}}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 280px;gap:14px}section{padding:23px}.map{padding:14px}main,header>div{padding-inline:16px}.tabs button{padding:0 13px}.opt{padding:12px;gap:10px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(8,1fr)}.hero>svg{width:128px}.hero{padding-block:15px}.map{padding:20px}.tabs{margin:16px 0}.tabs button{flex:1;white-space:nowrap}header>div{height:70px}}
+@media(max-width:640px){header>div{height:auto;padding:12px 0 5px;flex-direction:column;gap:6px}nav{gap:4px}nav button{padding:0 10px;font-size:15px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:10px 0}.tabs button{font-size:15px;padding:0}main{padding-inline:10px}section{padding:17px}.opt{font-size:16px;min-height:60px}.grid{grid-template-columns:repeat(5,1fr)}.actions button{min-width:0;padding:0 12px}.row{gap:5px}h1{margin:16px 0}.actions{margin-top:18px;padding-top:16px}}
+nav{flex-wrap:wrap;justify-content:center}nav button:last-child{background:#5159e8;color:white}
+.opt.chosen,.grid .filled{background:#e7eaff;color:#393fbc;border-color:#535ce5}
+textarea{width:100%;padding:14px;font:inherit;color:inherit;border:1px solid #bac1de;border-radius:12px}
+.paper{border-top:1px solid #dee3f1;padding:20px 0;scroll-margin:12px;overflow-wrap:anywhere}
+.paper summary{cursor:pointer;color:#434bc6;padding:10px 0}
+#examDialog button{margin:4px 0}.paper .info{margin:8px 0}
+@media(max-width:770px){header>div{height:auto;flex-direction:column;padding:10px 0}nav button{padding:0 7px;font-size:14px}}
+
+header b{white-space:nowrap}header>div{gap:4px}
+h1,.opt,.paper{overflow-wrap:anywhere}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.75 Consolas,"Microsoft YaHei",monospace}
+pre{margin:0}.info{white-space:pre-wrap}
+.source{margin-top:18px;color:#596789;font-size:14px}
+.tabs{gap:6px}.tabs select{margin-left:auto;background:white;color:#334064;font:inherit;border-radius:12px;border:1px solid #dbe0f1;padding:10px}
+.tabs .active{box-shadow:0 3px 10px #5159e82e}
+@media(max-width:960px){header>div{height:auto;flex-direction:column;padding:12px 0}nav button{padding:0 8px}}
+@media(max-width:740px){.tabs{display:flex;flex-wrap:wrap}.tabs select{width:100%}.tabs button{padding:0 4px;font-size:14px}nav{gap:2px}nav button{font-size:13px;padding:0 5px}}
+
+header a{font-size:15px;text-decoration:none;color:#444dc2}
+.tabs{display:flex;flex-wrap:wrap}.tabs small{margin-left:auto}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+section,aside{min-width:0;overflow-wrap:anywhere}
+pre,textarea{font:15px/1.65 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:#f5f7fc;border-radius:14px;padding:16px}
+summary{cursor:pointer;color:#414cbf;padding:10px 0}
+.hero b{font-size:26px}.grid{margin:6px 0 12px;grid-template-columns:repeat(5,1fr)}
+.map button{font-size:15px}.map h3{margin:10px 0 4px}
+select{font:inherit;padding:7px;border:1px solid #a4afe0;border-radius:8px}
+@media(max-width:900px){.tabs small{flex-basis:100%;text-align:center}.tabs button{padding:0 8px}header>div{padding:12px;flex-direction:row;height:auto}header b{font-size:17px}.actions button{padding:0 8px;min-width:0}.opt{gap:7px;padding-inline:9px}}
+</style>
+<header><div><b>JavaEE · 同学模拟卷</b><a href="java.html">返回题库 →</a></div></header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div class="layout"><section id="quiz"></section><aside><div class="hero" id="stats"></div><div class="map" id="map"></div></aside></div>
+<div class="foot" id="foot">共 35 题 · 第 35 题分 5 小问 · 进度仅保存于本浏览器</div></main>
+<script>
+const [intro,qs]=[
+ "本题为综合训练，要求采用Spring Boot框架技术完成，要求分层清晰、编码规范、功能完整正确。请将代码粘贴在答题处，标明文件名，提交结果窗口截图。综合运用Spring Boot框架技术完成博客系统的文章管理。注意：页面效果自定义，页面内容中包含个人信息；页面截图要包含浏览器地址栏。",
+ [
+  {
+   "q": "下列关于Spring Boot依赖管理的说法，正确的是（ ）",
+   "o": [
+    "spring-boot-starter-parent父依赖可以为项目提供整合的子依赖文件",
+    "spring-boot-starter-parent父依赖可以为项目提供整合的子依赖版本管理",
+    "Web场景开发依赖spring-boot-starter-web可以针对所有Web场景开发",
+    "Web场景开发依赖spring-boot-starter-web的版本需要自行管理"
+   ],
+   "k": 1,
+   "note": "parent 管版本，starter 引入依赖。父项目管理版本并不意味着所有库都已加入项目。starter-web 面向常见的 Servlet Web 开发，不能覆盖所有场景。"
+  },
+  {
+   "q": "下列选项中，对于使用Spring Bean注册Java Web三大组件描述错误的是（）。",
+   "o": [
+    "在Spring Boot项目中，会自动将Spring容器中的Servlet、Filter、Listener实例注册为Web服务器中对应的组件。",
+    "使用Spring Bean注册自定义的Servlet时，Servlet对应的映射地址为“Bean名称+/”。",
+    "使用Spring Bean注册自定义Servlet时，需要两个及以上的Servlet。",
+    "Filter的映射地址则默认为“/”。"
+   ],
+   "k": 3,
+   "note": "按卷选 D。Filter 的默认路径是 /*，能匹配任意路径。题目有歧义，C 也不严谨，注册单个 Servlet 同样可行。注意区分 Spring Bean 注册和第 26 题的注解扫描。"
+  },
+  {
+   "q": "下列选项中，关于Spring Boot概述错误的是（）。",
+   "o": [
+    "使用Spring Boot开发程序时，几乎可以实现开箱即用。",
+    "Spring Boot框架本身并不提供Spring框架的核心特性以及扩展功能。",
+    "Spring Boot是替代Spring框架的解决方案。",
+    "Spring Boot集成了大量常用的第三方库配置。"
+   ],
+   "k": 2,
+   "note": "Spring Boot 基于 Spring，通过自动配置和起步依赖减少配置工作。看到“替代 Spring”就要警惕。"
+  },
+  {
+   "q": "下列选项中，对于JpaRepository接口描述正确的是（ ）。",
+   "o": [
+    "JpaRepository接口是进行条件封装查询的顶级父接口。",
+    "JpaRepository接口同时继承了PagingAndSortingRepository接口和QueryByExampleExecutor接口。",
+    "JpaRepository接口是一个空接口。",
+    "JpaRepository接口没有查找和删除的方法。"
+   ],
+   "k": 1,
+   "note": "按课程的 Spring Data JPA 2.x 记忆。PagingAndSortingRepository 支持分页排序，QueryByExampleExecutor 支持按示例查询。JpaRepository 还能查找、删除数据。"
+  },
+  {
+   "q": "下列选项中，关于Wrapper的ge()方法的作用描述正确的是（ ）。",
+   "o": [
+    "用于匹配字段中值不等于某个值的记录。",
+    "用于匹配字段中值大于某个值的记录。",
+    "用于匹配字段中值等于某个值的记录。",
+    "用于匹配字段中值大于或等于某个值的记录。"
+   ],
+   "k": 3,
+   "note": "ge 是 greater than or equal 的缩写。查及格学生可写 wrapper.ge(\"score\", 60)，60 分也算。gt 只含大于，eq 表示等于，ne 表示不等于。"
+  },
+  {
+   "q": "下列关于Spring Boot中Redis缓存注解相关属性说法，错误的是（ ）。",
+   "o": [
+    "value和cacheNames属性作用相同，用于指定缓存的名称空间",
+    "key属性作用就是指定缓存数据对应的唯一标识，默认使用注解标记的方法参数值",
+    "unless属性的作用是当指定的条件为true，方法的返回值就会被缓存",
+    "sync属性表示数据缓存过程中是否使用异步模式，默认值为false"
+   ],
+   "k": 2,
+   "note": "按卷选 C。unless 是否决条件，例子 unless=\"#result == null\" 表示结果为 null 就不缓存。D 的“异步”措辞也有误，sync 控制同一键的同步加载。"
+  },
+  {
+   "q": "在JPA中,实体类通常需要一个无参的构造函数吗?（ ）",
+   "o": [
+    "只有在使用POJO时需要构造函数。",
+    "是,JPA实体类需要一个无参的构造函数。",
+    "只有在使用Spring框架时需要构造函数。",
+    "否,JPA实体类不需要构造函数。"
+   ],
+   "k": 1,
+   "note": "JPA 创建实体时需要可调用的无参构造器，通常是 public 或 protected。只写了有参构造时，记得补无参构造。"
+  },
+  {
+   "q": "下列选项中，用于更新缓存数据的声明式缓存注解是（）。",
+   "o": [
+    "@CachePut",
+    "@Cacheable",
+    "@CacheEvict",
+    "@Caching"
+   ],
+   "k": 0,
+   "note": "@CachePut 会执行方法并把结果写进缓存。@Cacheable 先查缓存，@CacheEvict 清除缓存，@Caching 组合多条规则。"
+  },
+  {
+   "q": "下列选项中，使用MyBatis-Plus时在实体类所使用的注解说明错误的是（）。",
+   "o": [
+    "MyBatis-Plus默认开启驼峰命名映射",
+    "使用@TableName指定当前实体类对应的数据表名称，建立实体类和数据表的映射关系",
+    "使用@TableField注解指定对应的字段名",
+    "实体类的属性名称和字段名称必须保持一致"
+   ],
+   "k": 3,
+   "note": "例如 Java 属性 authorName 可以用 @TableField(\"name\") 对应数据库的 name 列。@TableName 指定表名，@TableId 标记主键。"
+  },
+  {
+   "q": "下列选项中，Spring Security处理授权决策的类是（）。",
+   "o": [
+    "AuthenticationManager。",
+    "AuthenticationProvider。",
+    "UserDetails。",
+    "AccessDecisionManager。"
+   ],
+   "k": 3,
+   "note": "先分清认证和授权。AuthenticationManager 处理认证，确认你是谁。课程中的 AccessDecisionManager 决定你能访问什么。"
+  },
+  {
+   "q": "下列选项中，对于Spring Boot整合Spring MVC实现文件上传的描述错误的是（）",
+   "o": [
+    "配置信息中spring.servlet.multipart.max-file-size用来设置单个上传文件的大小限制",
+    "配置信息中spring.servlet.multipart.max-request-size用来设置所有上传文件的大小限制。",
+    "spring.servlet.multipart.max-request-size默认为10M。",
+    "上传文件的大小超出设置上传文件的最大限制，则上传失败，但不会抛出异常信息。"
+   ],
+   "k": 3,
+   "note": "单个文件看 max-file-size，整个请求看 max-request-size。超过限制可能抛出异常，D 中“不会”过于绝对。"
+  },
+  {
+   "q": "下列选项中，用于根据条件判断是否需要展示当前标签的Thymeleaf属性是（）。",
+   "o": [
+    "th:each",
+    "th:if",
+    "th:value",
+    "th:object"
+   ],
+   "k": 1,
+   "note": "th:if 控制是否显示，th:each 遍历，th:value 设值，th:object 选择对象。第 35 题展示文章列表就会用到 th:each。"
+  },
+  {
+   "q": "用户通过浏览器向服务器发送请求时，SpringMVC负责拦截用户请求的是（）。",
+   "o": [
+    "处理器",
+    "处理器映射器",
+    "前端控制器",
+    "处理器适配器"
+   ],
+   "k": 2,
+   "note": "DispatcherServlet 是前端控制器，统一接收映射给 Spring MVC 的请求。随后 HandlerMapping 找处理器，HandlerAdapter 调用它。"
+  },
+  {
+   "q": "下列选项中，关于Spring Boot默认缓存方案说法错误的是（）。",
+   "o": [
+    "Spring Boot继承了Spring框架的缓存管理功能。",
+    "Spring的缓存机制将提供的缓存作用于Java方法上。",
+    "Spring的默认的缓存方案通过Cache和CacheManager接口统一不同的缓存技术。",
+    "Spring中的Cache接口制定了管理Cache的规则。"
+   ],
+   "k": 3,
+   "note": "Cache 表示具体的缓存，负责读写和清除数据。CacheManager 管理和获取各个 Cache。题目把两者职责弄反了。"
+  },
+  {
+   "q": "下列选项中，Spring Security 默认使用的加密算法是（ ）。",
+   "o": [
+    "BCryptPasswordEncoder",
+    "Pbkdf2PasswordEncoder",
+    "SCryptPasswordEncoder",
+    "DelegatingPasswordEncoder"
+   ],
+   "k": 3,
+   "note": "按卷选 D。题干把编码器和算法混在一起了。DelegatingPasswordEncoder 按前缀委派给具体编码器，常见的默认编码实现是 BCrypt。"
+  },
+  {
+   "q": "以下关于JPA中支持的方法名关键字，错误的是（）",
+   "o": [
+    "LessThanEqual",
+    "NotNull",
+    "StartingWith",
+    "SortBy"
+   ],
+   "k": 3,
+   "note": "按方法名排序用 OrderBy，例如 findByNameOrderByIdAsc。LessThanEqual、NotNull、StartingWith 分别表示小于等于、非空、以指定内容开头。"
+  },
+  {
+   "q": "下列关于Spring Boot中提供的缓存管理的相关注解的说法，正确的是（ ）。",
+   "o": [
+    "@EnableCaching是Spring Boot框架提供的用于开启基于注解的缓存支持。",
+    "@Cacheable注解作用于方法上，用来对查询结果进行缓存，先查询方法，在查询缓存。",
+    "@CacheEvict注解用于更新缓存数据。",
+    "@CacheConfig注解使用在类上，主要用于统筹管理类中所有使用@Cacheable、@CachePut和@CacheEvict注解标注方法中的公共属性。"
+   ],
+   "k": 3,
+   "note": "@CacheConfig 放在类上，集中设置公共属性。@EnableCaching 来自 Spring Framework，@Cacheable 先查缓存，@CacheEvict 清除缓存。"
+  },
+  {
+   "q": "下列选项中，对于RequestMapping注解的作用说法正确的是（ ）。",
+   "o": [
+    "用于映射一个请求或一个方法。",
+    "用于映射一个控制器类。",
+    "用于映射请求参数。",
+    "用于映射请求类型。"
+   ],
+   "k": 0,
+   "note": "@RequestMapping 建立请求与处理方法的映射，类上可写公共路径。接收具体请求参数常用 @RequestParam。连着第 29 题一起记。"
+  },
+  {
+   "q": "下列选项中，关于RabbitMQ的描述正确的是（）。",
+   "o": [
+    "一种分布式数据库。",
+    "一种集群管理工具。",
+    "一种消息队列中间件。",
+    "一种Java安全框架。"
+   ],
+   "k": 2,
+   "note": "RabbitMQ 是消息队列中间件。生产者发消息，消费者取消息处理。例如下单后排队发送通知，用户无需等待通知发送完成。"
+  },
+  {
+   "q": "下列选项中，关于WebMvcConfigurer接口的描述错误的是（）。",
+   "o": [
+    "addResourceHandlers()方法可以添加资源路径映射的真实路径。",
+    "addViewControllers()方法中可以添加访问路径和视图的映射。",
+    "addInterceptors()方法可以添加拦截器。",
+    "通过配置类实现静态资源映射时，配置类需要实现WebMvcConfigurer接口。"
+   ],
+   "k": 0,
+   "note": "原卷标 A，但题目有争议。addResourceHandlers 确实可以配合 addResourceLocations 添加真实资源路径。D 的“需要”也过于绝对。按卷计分，理解时记住静态资源、视图和拦截器各有对应方法。"
+  },
+  {
+   "q": "软件框架是一种通用的、可复用的软件环境，它提供特定的功能，促进软件应用、产品和解决方案的开发工作。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "框架提供可复用的结构和功能。比如 Spring MVC 负责分发请求，开发者只需编写具体处理逻辑。"
+  },
+  {
+   "q": "@ConfigurationProperties注解进行配置文件属性注入时，不需要设置属性的setter方法。（ ）",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 1,
+   "note": "按课程常见的 JavaBean 属性绑定判断，通常需要 setter。构造器绑定等方式有例外，别把这个结论套到所有场景。"
+  },
+  {
+   "q": "Redis以Key-Value的形式存储数据。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "把学生学号当作 key，学生资料当作 value，就能按学号查数据。Redis 的值还能是列表、集合等类型。"
+  },
+  {
+   "q": "Spring Security自定义身份认证后，项目启动时不会在控制台中输出Spring Security生成的随机密码。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "按自定义用户服务替代默认用户配置的情况选对。仅修改登录页面时，默认用户仍可能存在。"
+  },
+  {
+   "q": "Thymeleaf 默认会在/resources/templates/目录下根据模版名查找对应的模板文件。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "例如控制器返回视图名 article，默认会查找 src/main/resources/templates/article.html。直接返回文本则不走视图解析。"
+  },
+  {
+   "q": "Spring Boot默认情况无法自动识别到@WebServlet、@WebFilter、@WebListener标注的类。 （ ）",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "在内嵌容器中，用 @ServletComponentScan 扫描这三个 Web 注解。第 2 题说的是已经进入 Spring 容器的 Bean，两种注册方式要分开看。"
+  },
+  {
+   "q": "链接表达式中包裹的内容可以是绝对URL或相对URL地址。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "Thymeleaf 的链接表达式用 @{}。例如 @{/article} 指向应用内路径，也可使用带协议的完整 URL。"
+  },
+  {
+   "q": "在Java EE开发中，SSM框架指的是Spring、SpringBoot以及MyBatis。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 1,
+   "note": "SSM 的三个成员是 Spring、Spring MVC、MyBatis。第二个 S 对应 Spring MVC。"
+  },
+  {
+   "q": "@RequestMapping注解只能标注在方法上。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 1,
+   "note": "类上写 /article，方法上写 /list，组合后就是 /article/list。所以“只能”错误。"
+  },
+  {
+   "q": "安装RabbitMQ之前需要先安装Erlang语言包。",
+   "o": [
+    "对",
+    "错"
+   ],
+   "k": 0,
+   "note": "RabbitMQ 依赖 Erlang 运行环境。按课程的手动安装步骤先装 Erlang，再装 RabbitMQ。包管理器也可能代装依赖。"
+  },
+  {
+   "q": "简述web开发的三大组件是什么？分别有什么作用？",
+   "ref": "在 Web 开发中，Servlet、Filter、Listener 被称为 Java Web 的三大核心组件（基于 Java EE 规范，是 Web 应用的基础支撑），它们各司其职，共同完成请求处理、流程控制和事件监听）\n（1）Servlet核心控制器。用于处理客户端请求，给与客户端响应。\n（2）Filter过滤器。 用于拦截客户端请求，过滤响应。\n（3）Listener监听器。Web 应用的事件监听器，监听 Web 容器（如 Tomcat）或应用对象的生命周期事件、属性变化事件，触发相应处理逻辑。",
+   "note": "想象打开成绩页。Filter 先检查登录，Servlet 处理请求并返回成绩。Listener 可监听会话创建和销毁，它不必参与每次请求。"
+  },
+  {
+   "q": "简述IOC框架的核心思想？",
+   "ref": "IOC（Inversion of Control，控制反转）框架的核心思想是反转依赖对象的创建、管理和生命周期控制权限，即将传统编程中由业务代码主动创建依赖对象的逻辑，转移到框架容器中统一管理。",
+   "note": "先说谁创建对象，再说怎样拿到依赖。比如 Controller 通过构造器接收容器传入的 Service，减少对具体实现的依赖。"
+  },
+  {
+   "q": "简述缓存管理有什么作用？",
+   "ref": "企业级应用为了避免读取数据时受限于数据库的访问效率而导致整体系统性能偏低，通常会在应用程序与数据库之间建立一种临时的数据存储机制，该临时存储数据的区域称为缓存。缓存是一种介于数据永久存储介质与应用程序之间的数据临时存储介质，可以提供临时的数据存储空间，合理使用缓存可以有效减少低速数据读取（例如磁盘IO）过程的次数，以提高系统性能。",
+   "note": "用查文章举例。第一次查数据库并暂存结果，下次命中缓存就直接返回，减少数据库访问和磁盘读取，缩短响应时间。"
+  },
+  {
+   "q": "简述RabbitMQ有几种工作模式？",
+   "ref": "简单模式，发布/订阅模式，workqueues模式,路由模式，topics模式，Rpc模式。",
+   "note": "按本卷记六种。简单模式一发一收，工作队列分摊任务，发布订阅广播，路由按键分发，主题按模式匹配，RPC 等待远程结果。"
+  },
+  {
+   "q": "使用MySQL数据库，建立数据库（数据库用学号命名），表名为t_article，包含文章id  、文章作者name、 文章标题title、 文章内容content，id为主键，在数据表中任意插入一条记录。写出sql语句，并数据库截图。",
+   "ref": "-- 1. 创建数据库（数据库名用学号命名）\nCREATE DATABASE IF NOT EXISTS `000000`\n  DEFAULT CHARACTER SET utf8mb4\n  DEFAULT COLLATE utf8mb4_unicode_ci;\n \n-- 2. 使用数据库\nUSE `000000`;\n \n-- 3. 创建文章表\nCREATE TABLE IF NOT EXISTS `t_article` (\n  `id` INT NOT NULL AUTO_INCREMENT COMMENT '文章编号',\n  `name` VARCHAR(255) DEFAULT NULL COMMENT '作者',\n  `title` VARCHAR(255) DEFAULT NULL COMMENT '文章题目',\n  `content` LONGTEXT COMMENT '文章内容',\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='文章表';\n \n-- 4. 插入一条记录\nINSERT INTO `t_article` (`id`, `name`, `title`, `content`)\nVALUES (1, '示例姓名', 'Spring Boot 博客系统', '这是我的第一篇 Spring Boot 博客文章。');\n \n-- 5. 查询并记录结果（对该结果窗口截图）\nSELECT * FROM `t_article`;",
+   "note": "检查库名、表名、四列、主键、插入和查询结果。题干要求作者字段 name，原作答用了 author，以下示例统一按 name 建表。"
+  },
+  {
+   "q": "建立Web项目名：学生姓名全拼，项目内文件名和页面中出现个人信息，可以自行指定出现位置，所有代码包名开头为com.example.姓名全拼。用控制器输出自己的学号和姓名。",
+   "ref": "文件：pom.xml（关键依赖）\n<dependencies>\n    <dependency>\n        <groupId>org.springframework.boot<\/groupId>\n        <artifactId>spring-boot-starter-web<\/artifactId>\n    <\/dependency>\n    <dependency>\n        <groupId>org.springframework.boot<\/groupId>\n        <artifactId>spring-boot-starter-thymeleaf<\/artifactId>\n    <\/dependency>\n    <dependency>\n        <groupId>com.baomidou<\/groupId>\n        <artifactId>mybatis-plus-spring-boot3-starter<\/artifactId>\n        <version>3.5.5<\/version>\n    <\/dependency>\n    <dependency>\n        <groupId>com.mysql<\/groupId>\n        <artifactId>mysql-connector-j<\/artifactId>\n        <scope>runtime<\/scope>\n    <\/dependency>\n    <dependency>\n        <groupId>org.springframework.boot<\/groupId>\n        <artifactId>spring-boot-starter-data-redis<\/artifactId>\n    <\/dependency>\n    <dependency>\n        <groupId>org.projectlombok<\/groupId>\n        <artifactId>lombok<\/artifactId>\n        <optional>true<\/optional>\n    <\/dependency>\n    <dependency>\n        <groupId>org.springframework.boot<\/groupId>\n        <artifactId>spring-boot-starter-test<\/artifactId>\n        <scope>test<\/scope>\n    <\/dependency>\n<\/dependencies>\n文件：src/main/resources/application.yml\nspring:\n  application:\n    name: xuesheng\n  datasource:\n    driver-class-name: com.mysql.cj.jdbc.Driver\n    url: jdbc:mysql://localhost:3306/000000?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai\n    username: ${DB_USER}\n    password: ${DB_PASSWORD}\n  data:\n    redis:\n      host: localhost\n      port: 6379\n  cache:\n    type: redis\n    redis:\n      time-to-live: 600000\n  thymeleaf:\n    cache: false\nserver:\n  port: 8080\n文件：src/main/java/com/example/xuesheng/XueshengApplication.java\npackage com.example.xuesheng;\nimport org.mybatis.spring.annotation.MapperScan;\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\nimport org.springframework.cache.annotation.EnableCaching;\n@SpringBootApplication\n@MapperScan(\"com.example.xuesheng.mapper\")\n@EnableCaching\npublic class XueshengApplication {\n    public static void main(String[] args) {\n        SpringApplication.run(XueshengApplication.class, args);\n    }\n}\n文件：src/main/java/com/example/xuesheng/controller/InfoController.java\npackage com.example.xuesheng.controller;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\npublic class InfoController {\n    @GetMapping(\"/info\")\n    public String info() {\n        return \"学号：000000，姓名：示例姓名\";\n    }\n}\n访问 http://localhost:8080/info 即可在页面输出学号和姓名。",
+   "note": "先创建项目，再用 /info 验证。示例沿用原作答的 Spring Boot 3 依赖写法。把 xuesheng、示例姓名与 000000 替换为自己的信息，在本机配置数据库环境变量。"
+  },
+  {
+   "q": "用mybatis-plus编写dao 层ArticleMapper，实体类为EArticle，实现数据库的查询。并编写单元测试，进行测试，显示所有文章的信息。",
+   "ref": "文件：src/main/java/com/example/xuesheng/entity/EArticle.java\npackage com.example.xuesheng.entity;\nimport com.baomidou.mybatisplus.annotation.IdType;\nimport com.baomidou.mybatisplus.annotation.TableId;\nimport com.baomidou.mybatisplus.annotation.TableName;\nimport lombok.Data;\nimport com.baomidou.mybatisplus.annotation.TableField;\nimport java.io.Serializable;\n@Data\n@TableName(\"t_article\")\npublic class EArticle implements Serializable {\n    private static final long serialVersionUID = 1L;\n    @TableId(value = \"id\", type = IdType.AUTO)\n    private Integer id;\n    @TableField(\"name\")\n    private String author;\n    private String title;\n    private String content;\n}\n若不启用 Lombok，需要为 EArticle 补齐 getter、setter 和 toString 方法。\n文件：src/main/java/com/example/xuesheng/mapper/ArticleMapper.java\npackage com.example.xuesheng.mapper;\nimport com.baomidou.mybatisplus.core.mapper.BaseMapper;\nimport com.example.xuesheng.entity.EArticle;\nimport org.apache.ibatis.annotations.Mapper;\n@Mapper\npublic interface ArticleMapper extends BaseMapper<EArticle> {\n}\n文件：src/test/java/com/example/xuesheng/ArticleMapperTest.java\npackage com.example.xuesheng;\nimport com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;\nimport com.example.xuesheng.entity.EArticle;\nimport com.example.xuesheng.mapper.ArticleMapper;\nimport org.junit.jupiter.api.Test;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.boot.test.context.SpringBootTest;\nimport java.util.List;\nimport static org.junit.jupiter.api.Assertions.assertFalse;\n@SpringBootTest\npublic class ArticleMapperTest {\n    @Autowired\n    private ArticleMapper articleMapper;\n    @Test\n    public void testSelectAll() {\n        List<EArticle> list = articleMapper.selectList(\n                new LambdaQueryWrapper<EArticle>().orderByAsc(EArticle::getId));\n        list.forEach(a -> System.out.println(\n                a.getId() + \"\\t\" + a.getAuthor() + \"\\t\" + a.getTitle() + \"\\t\" + a.getContent()));\n        assertFalse(list.isEmpty());\n    }\n}",
+   "note": "先映射实体和表，再继承 BaseMapper，最后在测试中查询、输出并断言。示例用 @TableField 把 author 映射到 name。"
+  },
+  {
+   "q": "编写controller层代码ArticleController，创建主页article.html，显示文章列表页面，列出所有文章信息，并且可以通过文章作者或题目搜索文章信息。",
+   "ref": "文件：src/main/java/com/example/xuesheng/controller/ArticleController.java（基础版）\npackage com.example.xuesheng.controller;\nimport com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;\nimport com.example.xuesheng.entity.EArticle;\nimport com.example.xuesheng.mapper.ArticleMapper;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Controller;\nimport org.springframework.ui.Model;\nimport org.springframework.util.StringUtils;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport java.util.List;\n@Controller\n@RequestMapping(\"/article\")\npublic class ArticleController {\n    @Autowired\n    private ArticleMapper articleMapper;\n    @GetMapping\n    public String list(@RequestParam(required = false) String author,\n                       @RequestParam(required = false) String title,\n                       Model model) {\n        LambdaQueryWrapper<EArticle> qw = new LambdaQueryWrapper<EArticle>()\n                .like(StringUtils.hasText(author), EArticle::getAuthor, author)\n                .like(StringUtils.hasText(title), EArticle::getTitle, title)\n                .orderByAsc(EArticle::getId);\n        List<EArticle> articles = articleMapper.selectList(qw);\n        model.addAttribute(\"articles\", articles);\n        model.addAttribute(\"studentNo\", \"000000\");\n        model.addAttribute(\"studentName\", \"示例姓名\");\n        return \"article\";\n    }\n}\n文件：src/main/resources/templates/article.html\n<!DOCTYPE html>\n<html xmlns:th=\"http://www.thymeleaf.org\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>文章管理 - 示例姓名 000000<\/title>\n<\/head>\n<body>\n<h2>博客文章列表<\/h2>\n<p>学号：<span th:text=\"${studentNo}\">000000<\/span>；姓名：<span th:text=\"${studentName}\">示例姓名<\/span><\/p>\n<form method=\"get\" th:action=\"@{/article}\">\n    <label>作者：<input type=\"text\" name=\"author\"><\/label>\n    <label>题目：<input type=\"text\" name=\"title\"><\/label>\n    <button type=\"submit\">搜索<\/button>\n    <a th:href=\"@{/article}\">显示全部<\/a>\n<\/form>\n<table border=\"1\" cellspacing=\"0\" cellpadding=\"6\">\n    <thead>\n    <tr><th>编号<\/th><th>作者<\/th><th>题目<\/th><th>内容<\/th><\/tr>\n    <\/thead>\n    <tbody>\n    <tr th:each=\"a : ${articles}\">\n        <td th:text=\"${a.id}\">1<\/td>\n        <td th:text=\"${a.author}\">示例姓名<\/td>\n        <td th:text=\"${a.title}\">Spring Boot 博客系统<\/td>\n        <td th:text=\"${a.content}\">文章内容<\/td>\n    <\/tr>\n    <\/tbody>\n<\/table>\n<\/body>\n<\/html>",
+   "note": "请求进入 Controller，按有值的条件查询，Model 把 articles 交给 th:each。分别测试无条件、仅作者和仅标题，两项同时填时取交集。"
+  },
+  {
+   "q": "在service层ArticleService增加redis 缓存管理，编写查询所有文章信息的接口，在ArticleController中调用service层，通过页面查询，每次查询数据，把文章信息存放在缓存中。",
+   "ref": "文件：src/main/java/com/example/xuesheng/service/ArticleService.java\npackage com.example.xuesheng.service;\nimport com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;\nimport com.example.xuesheng.entity.EArticle;\nimport com.example.xuesheng.mapper.ArticleMapper;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.cache.annotation.Cacheable;\nimport org.springframework.stereotype.Service;\nimport org.springframework.util.StringUtils;\nimport java.util.List;\n@Service\npublic class ArticleService {\n    @Autowired\n    private ArticleMapper articleMapper;\n    @Cacheable(cacheNames = \"article\", key = \"'all'\")\n    public List<EArticle> findAll() {\n        System.out.println(\"=== 查询 MySQL，并写入 Redis 缓存 ===\");\n        return articleMapper.selectList(\n                new LambdaQueryWrapper<EArticle>().orderByAsc(EArticle::getId));\n    }\n    @Cacheable(cacheNames = \"articleSearch\")\n    public List<EArticle> search(String author, String title) {\n        System.out.println(\"=== 条件查询 MySQL，并写入 Redis 缓存 ===\");\n        LambdaQueryWrapper<EArticle> qw = new LambdaQueryWrapper<EArticle>()\n                .like(StringUtils.hasText(author), EArticle::getAuthor, author)\n                .like(StringUtils.hasText(title), EArticle::getTitle, title)\n                .orderByAsc(EArticle::getId);\n        return articleMapper.selectList(qw);\n    }\n}\n文件：src/main/java/com/example/xuesheng/controller/ArticleController.java（调用 service 层的最终版，替换第（4）问中的基础版）\npackage com.example.xuesheng.controller;\nimport com.example.xuesheng.entity.EArticle;\nimport com.example.xuesheng.service.ArticleService;\nimport org.springframework.beans.factory.annotation.Autowired;\nimport org.springframework.stereotype.Controller;\nimport org.springframework.ui.Model;\nimport org.springframework.util.StringUtils;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RequestMapping;\nimport org.springframework.web.bind.annotation.RequestParam;\nimport java.util.List;\n@Controller\n@RequestMapping(\"/article\")\npublic class ArticleController {\n    @Autowired\n    private ArticleService articleService;\n    @GetMapping\n    public String list(@RequestParam(required = false) String author,\n                       @RequestParam(required = false) String title,\n                       Model model) {\n        List<EArticle> articles;\n        if (!StringUtils.hasText(author) && !StringUtils.hasText(title)) {\n            articles = articleService.findAll();\n        } else {\n            articles = articleService.search(author, title);\n        }\n        model.addAttribute(\"articles\", articles);\n        model.addAttribute(\"studentNo\", \"000000\");\n        model.addAttribute(\"studentName\", \"示例姓名\");\n        return \"article\";\n    }\n}",
+   "note": "让 Controller 调用 Service。第一次查询写入缓存，重复相同条件时观察查询日志和 Redis 键。最终版替换上一问的控制器，保留模板。"
+  }
+ ]
+];
+const $=id=>document.getElementById(id)
+const escapeText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const groups=[['单选',0,20,1],['判断',20,30,1],['简答',30,34,5],['博客文章管理',34,39,10]]
+const label=i=>i<34?i+1:'35.'+(i-33)
+const group=i=>groups.find(g=>i<g[2])
+const blank=()=>({i:0,values:{},seen:{},marks:{},submitted:false})
+let state={exam:false,practice:blank(),test:blank()}
+try{state=JSON.parse(localStorage.eeClassMock1)||state}catch{}
+const current=()=>state.exam?state.test:state.practice
+function save(){
+ try{localStorage.eeClassMock1=JSON.stringify(state)}
+ catch{$('foot').textContent='保存失败，请勿关闭页面'}
+}
+function answered(i){return String(current().values[i]??'').trim()!==''}
+function status(i){
+ const s=current()
+ if(!answered(i))return ''
+ if(state.exam&&!s.submitted)return 'filled'
+ if(i<30)return s.values[i]===qs[i].k?'good':'bad'
+ return s.marks[i]==null?'filled':s.marks[i]===group(i)[3]?'good':'bad'
+}
+function go(i){current().i=i;render();window.scrollTo(0,0)}
+function change(exam){state.exam=exam;go(current().i)}
+function selectAnswer(k){
+ const s=current()
+ if(s.submitted)return
+ s.values[s.i]=k;render()
+}
+function inputText(text){
+ const s=current()
+ s.values[s.i]=text;delete s.marks[s.i];save();drawMap()
+}
+function clearOne(){
+ const s=current(),i=s.i
+ if(i<30)delete s.values[i]
+ delete s.seen[i];delete s.marks[i];render()
+}
+function mark(value){
+ const s=current()
+ if(value==='')delete s.marks[s.i]
+ else s.marks[s.i]=Number(value)
+ save();drawMap()
+}
+function reset(){
+ if(confirm('清空当前模式的答案、草稿和评分，重新开始？另一模式的记录会保留。')){
+ state[state.exam?'test':'practice']=blank();go(0)
+ }
+}
+function submitAll(){
+ let missing=qs.filter((_,i)=>!answered(i)).length
+ if(!confirm((missing?'还有 '+missing+' 处未作答。':'已全部作答。')+'交卷后不能改答，未答题按零分计。确认交卷？'))return
+ current().submitted=true;go(0)
+}
+function drawMap(){
+ const s=current(),n=qs.filter((x,i)=>answered(i)).length
+ const score=qs.slice(0,30).filter((x,i)=>s.values[i]===x.k).length
+ const pending=qs.filter((_,i)=>i>=30&&answered(i)&&s.marks[i]==null).length
+ const sum=score+Object.values(s.marks).reduce((a,b)=>a+b,0)
+ const wrong=qs.findIndex((x,i)=>status(i)==='bad')
+ const next=qs.findIndex((_,i)=>i>=30&&answered(i)&&s.marks[i]==null)
+ $('stats').innerHTML=s.submitted?
+ '<h2>客观题 '+score+' / 30 分</h2><b>'+(pending?'已计分 ':'总分 ')+sum+' / 100</b><br>'+(pending?'<button class="outline" onclick="go('+next+')">待自评 '+pending+' 题 →</button>':'含主观题自评'):
+ '<h2>作答进度</h2><b>'+n+' / 39</b> 个答题栏<div class="bar"><div style="width:'+100*n/39+'%"></div></div>'
+ $('map').innerHTML='<div class="row"><h2>答题卡</h2>'+(wrong>=0?'<button onclick="go('+wrong+')">查看错题</button>':'')+'</div>'+
+ groups.map(([name,start,end,max])=>'<h3>'+name+' · '+max*(end-start)+' 分</h3><div class="grid">'+qs.slice(start,end).map((_,j)=>{
+ const i=start+j
+ return '<button class="'+status(i)+(s.i===i?' now':'')+'" onclick="go('+i+')">'+label(i)+'</button>'
+ }).join('')+'</div>').join('')+
+ '<small>'+(state.exam&&!s.submitted?'蓝色为已答，可随时改答':'绿色为满分，红色需复习，蓝色为待评')+'</small><br><button class="muted" onclick="reset()">重做当前模式</button>'
+}
+function render(){
+ const s=current(),i=s.i,x=qs[i],max=group(i)[3],v=s.values[i]
+ const shown=s.submitted||(!state.exam&&(x.o?answered(i):s.seen[i]))
+ const exam=state.exam
+ $('tabs').innerHTML='<button class="'+(!exam?'active':'')+'" onclick="change(false)">逐题讲解</button><button class="'+(exam?'active':'')+'" onclick="change(true)">整卷作答</button><small>'+(exam?s.submitted?'客观题已批改，简答和代码可逐题自评':'交卷前可改答 · 与练习记录分开保存':'选完即看解析 · 简答和代码可先写后对照')+'</small>'
+ let view='<div class="row"><span class="badge">'+group(i)[0]+' · '+label(i)+'　'+max+' 分</span><button onclick="$(\'stats\').scrollIntoView()">答题卡 ↓</button></div>'
+ if(s.submitted)view+='<div class="info">客观题得分 '+qs.slice(0,30).filter((x,j)=>s.values[j]===x.k).length+' / 30　<button class="outline" onclick="go(30)">简答与编程自评</button></div>'
+ if(i>=34)view+='<details '+(i===34?'open':'')+'><summary>第 35 题 · 综合要求</summary>'+escapeText(intro)+'</details><small>在本机运行并截图，网页仅保存文字草稿。请勿填入真实密码。</small>'
+ view+='<h1>'+escapeText(x.q)+'</h1>'
+ if(x.o){
+ view+=x.o.map((o,k)=>'<button aria-pressed="'+(v===k)+'" class="opt '+(shown?k===x.k?'good':v===k?'bad':'':v===k?'chosen':'')+'" '+(shown?'disabled':'')+' onclick="selectAnswer('+k+')"><b>'+'ABCD'[k]+'</b><span>'+escapeText(o)+'</span><i>'+(shown?k===x.k?'✓':v===k?'✕':'':'')+'</i></button>').join('')
+ }else{
+ view+='<textarea rows="'+(i>=34?10:5)+'" aria-label="我的答案" placeholder="写下你的答案，自动保存" '+(shown?'readonly':'')+' oninput="inputText(this.value)">'+escapeText(v)+'</textarea>'
+ if(!exam&&!shown)view+='<button class="outline" onclick="current().seen[current().i]=true;render()">查看参考答案</button>'
+ }
+ if(shown){
+ const title=x.o?((!answered(i)?'未答':v===x.k?'答对了':'答错了')+' · 原卷答案 '+(i<20?'ABCD'[x.k]:x.o[x.k])):i<34?'答题思路':'解题步骤'
+ view+='<div class="info" role="status"><b>'+title+'</b><br>'+escapeText(x.note)+'</div>'
+ if(!x.o){
+ if(answered(i))view+='<label>自评得分　<select onchange="mark(this.value)"><option value="">待评</option>'+Array.from({length:max+1},(_,j)=>'<option '+(s.marks[i]===j?'selected':'')+' value="'+j+'">'+j+' 分</option>').join('')+'</select></label>'
+ view+='<h3>'+(i<34?'原卷参考答案':'示例代码 · 据同学作答调整，未实测')+'</h3><pre>'+escapeText(x.ref)+'</pre>'
+ }
+ }
+ view+='<div class="actions"><button '+(i?'':'disabled')+' onclick="go('+(i-1)+')">上一题</button>'+(exam&&!s.submitted?'<button onclick="submitAll()">交卷</button>':!exam&&shown?'<button onclick="clearOne()">'+(x.o?'重答':'继续写')+'</button>':'')+(i<38?'<button class="primary" onclick="go('+(i+1)+')">下一题</button>':'<button class="primary" onclick="$(\'stats\').scrollIntoView()">看进度</button>')+'</div>'
+ $('quiz').innerHTML=view;drawMap();save()
+}
+render()
+</script></html>
